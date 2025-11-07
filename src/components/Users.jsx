@@ -1,7 +1,10 @@
 import React, { use } from 'react';
+import { useState } from 'react';
 
 const Users = ({ usersPromise }) => {
     const users = use(usersPromise);
+    const [users, setUsers] = useState([]);
+
     console.log(users);
 
     const handleAddUser = (e) => {
@@ -21,6 +24,9 @@ const Users = ({ usersPromise }) => {
         ).then(res => res.json())
             .then(data => {
                 console.log("User added:", data);
+                const newUsers =[...users, data];
+                setUsers(newUsers)
+                e.target.reset();
             });
     }
 
